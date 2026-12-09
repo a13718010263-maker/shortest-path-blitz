@@ -51,10 +51,11 @@ from heapq import heappush, heappop
 
 
 def solve() -> None:
-    names = os.listdir("/input")
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    names = os.listdir(in_dir)
     name = names[0]
     stem = name[:-3] if name.endswith(".in") else os.path.splitext(name)[0]
-    with open("/input/" + name, "rb") as f:
+    with open(in_dir + "/" + name, "rb") as f:
         nums = list(map(int, f.read().split()))
     n = nums[0]
     m = nums[1]
@@ -253,8 +254,9 @@ def _dijkstra_bucket(s, qlist, adj, dist, seen, tseen, mark, out):
 
 
 def _write(stem, out):
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/" + stem + ".out", "w") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(out_dir + "/" + stem + ".out", "w") as f:
         f.write("\n".join(map(str, out)))
         f.write("\n")
 
